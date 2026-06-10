@@ -1,0 +1,181 @@
+{
+  "name": "antibody_llm_scope",
+  "languages": ["en", "zh"],
+  "max_entities": 40,
+  "manual_entities": [
+    "Rituximab",
+    "Trastuzumab",
+    "Adalimumab",
+    "Pembrolizumab",
+    "Nivolumab",
+    "Ipilimumab",
+    "Bevacizumab",
+    "Cetuximab",
+    "Infliximab",
+    "Omalizumab",
+    "Tocilizumab",
+    "Daratumumab",
+    "Obinutuzumab",
+    "Ofatumumab",
+    "Ocrelizumab",
+    "Atezolizumab",
+    "Durvalumab",
+    "Avelumab",
+    "Secukinumab",
+    "Ustekinumab",
+    "Dupilumab",
+    "Ranibizumab",
+    "Denosumab",
+    "Eculizumab"
+  ],
+  "wiki": {
+    "searches": [
+      {
+        "language": "en",
+        "query": "therapeutic monoclonal antibody medical uses mechanism of action target",
+        "max_results": 20
+      },
+      {
+        "language": "en",
+        "query": "immune checkpoint inhibitor monoclonal antibody PD-1 PD-L1 CTLA-4",
+        "max_results": 15
+      },
+      {
+        "language": "en",
+        "query": "anti CD20 monoclonal antibody lymphoma rituximab ofatumumab obinutuzumab",
+        "max_results": 15
+      },
+      {
+        "language": "en",
+        "query": "anti TNF monoclonal antibody adalimumab infliximab golimumab",
+        "max_results": 15
+      },
+      {
+        "language": "en",
+        "query": "HER2 monoclonal antibody trastuzumab pertuzumab breast cancer",
+        "max_results": 15
+      },
+      {
+        "language": "zh",
+        "query": "单克隆抗体 药物 适应症 作用机制 靶点",
+        "max_results": 15
+      }
+    ],
+    "categories": [
+      {
+        "language": "en",
+        "title": "Category:Monoclonal antibodies for tumors",
+        "max_pages": 25
+      },
+      {
+        "language": "en",
+        "title": "Category:Monoclonal antibodies",
+        "max_pages": 25
+      },
+      {
+        "language": "en",
+        "title": "Category:TNF inhibitors",
+        "max_pages": 15
+      }
+    ]
+  },
+  "seed_urls": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Rituximab",
+      "entity": "Rituximab",
+      "allowed_domains": ["en.wikipedia.org"],
+      "include_patterns": ["/wiki/"],
+      "exclude_patterns": [":", "Main_Page"],
+      "max_depth": 1,
+      "max_pages": 4
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Trastuzumab",
+      "entity": "Trastuzumab",
+      "allowed_domains": ["en.wikipedia.org"],
+      "include_patterns": ["/wiki/"],
+      "exclude_patterns": [":", "Main_Page"],
+      "max_depth": 1,
+      "max_pages": 4
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pembrolizumab",
+      "entity": "Pembrolizumab",
+      "allowed_domains": ["en.wikipedia.org"],
+      "include_patterns": ["/wiki/"],
+      "exclude_patterns": [":", "Main_Page"],
+      "max_depth": 1,
+      "max_pages": 4
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Adalimumab",
+      "entity": "Adalimumab",
+      "allowed_domains": ["en.wikipedia.org"],
+      "include_patterns": ["/wiki/"],
+      "exclude_patterns": [":", "Main_Page"],
+      "max_depth": 1,
+      "max_pages": 4
+    }
+  ],
+  "relevance_filter": {
+    "enabled": true,
+    "query": "therapeutic antibody and monoclonal antibody information for medical uses, mechanisms of action, drug targets, indications, adverse effects, pharmacology, protein targets, and antibody translation/classification tasks",
+    "required_any": [
+      "antibody",
+      "antibodies",
+      "monoclonal antibody",
+      "therapeutic antibody",
+      "drug",
+      "pharmaceutical",
+      "单克隆抗体",
+      "抗体",
+      "药物"
+    ],
+    "boost_any": [
+      "medical uses",
+      "indication",
+      "indications",
+      "mechanism of action",
+      "pharmacology",
+      "target",
+      "antigen",
+      "receptor",
+      "cancer",
+      "lymphoma",
+      "autoimmune",
+      "immune checkpoint",
+      "CD20",
+      "HER2",
+      "TNF",
+      "PD-1",
+      "PD-L1",
+      "CTLA-4",
+      "适应症",
+      "用途",
+      "作用机制",
+      "靶点",
+      "受体",
+      "抗原",
+      "癌症",
+      "淋巴瘤"
+    ],
+    "exclude_title_exact": [
+      "Mouse",
+      "Human"
+    ],
+    "exclude_any": [],
+    "min_score": 3,
+    "always_keep_depth0": true,
+    "llm_mode": "never",
+    "llm_model": "gpt-5.4-mini",
+    "llm_threshold": 0.65,
+    "llm_borderline_margin": 1,
+    "llm_max_chars": 2500,
+    "max_llm_calls": 30
+  },
+  "similarity": {
+    "threshold": 0.55,
+    "max_pairs": 500,
+    "min_tokens": 15
+  }
+}

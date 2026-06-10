@@ -1,0 +1,41 @@
+# Python caches/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated crawler outputs and HTTP cache
+outputs/
+.cache/
+*.log
+
+# Large local data dumps
+data/
+downloads/
+bio_spider/oas/*
+!bio_spider/oas/
+!bio_spider/oas/oas_master_current_sample2_20260610.csv
+!bio_spider/oas/oas_processed_schema_20260610.csv
+*.csv.gz
+*.tsv.gz
+*.jsonl.gz
+*.parquet
+*.sqlite
+*.sqlite3

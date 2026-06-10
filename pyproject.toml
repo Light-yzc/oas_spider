@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bio-spider"
+version = "0.1.0"
+description = "Fetch drug and antibody medical-use text from Wikipedia and target protein annotations from UniProt."
+requires-python = ">=3.9"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["bio_spider*"]

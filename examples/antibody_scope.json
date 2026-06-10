@@ -1,0 +1,83 @@
+{
+  "name": "antibody_medical_scope",
+  "languages": ["en", "zh"],
+  "max_entities": 25,
+  "manual_entities": [
+    "Rituximab",
+    "Trastuzumab",
+    "Adalimumab",
+    "Pembrolizumab"
+  ],
+  "wiki": {
+    "searches": [
+      {
+        "language": "en",
+        "query": "therapeutic monoclonal antibody CD20 HER2 PD-1 TNF",
+        "max_results": 10
+      }
+    ],
+    "categories": [
+      {
+        "language": "en",
+        "title": "Category:Monoclonal antibodies for tumors",
+        "max_pages": 10
+      }
+    ]
+  },
+  "seed_urls": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Rituximab",
+      "entity": "Rituximab",
+      "allowed_domains": ["en.wikipedia.org"],
+      "include_patterns": ["/wiki/"],
+      "exclude_patterns": [":", "Main_Page"],
+      "max_depth": 1,
+      "max_pages": 5
+    }
+  ],
+  "relevance_filter": {
+    "enabled": true,
+    "query": "therapeutic antibodies, drug targets, medical indications, mechanisms of action, pharmacology, and antibody-related protein targets",
+    "required_any": [
+      "antibody",
+      "antibodies",
+      "monoclonal antibody",
+      "therapeutic antibody",
+      "drug",
+      "pharmaceutical"
+    ],
+    "boost_any": [
+      "medical uses",
+      "mechanism of action",
+      "pharmacology",
+      "target",
+      "antigen",
+      "receptor",
+      "cancer",
+      "lymphoma",
+      "autoimmune",
+      "CD20",
+      "HER2",
+      "TNF",
+      "PD-1"
+    ],
+    "exclude_title_exact": [
+      "Mouse",
+      "Human"
+    ],
+    "exclude_any": [],
+    "min_score": 3,
+    "always_keep_depth0": true,
+    "llm_mode": "never",
+    "llm_model": "gpt-5.4-mini",
+    "llm_threshold": 0.65,
+    "llm_borderline_margin": 1,
+    "llm_max_chars": 2500,
+    "max_llm_calls": 20
+  },
+  "similarity": {
+    "threshold": 0.72,
+    "max_pairs": 200,
+    "min_tokens": 15
+  }
+}
